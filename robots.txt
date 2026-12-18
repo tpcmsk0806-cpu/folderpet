@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tpcmsk0806-cpu.github.io/folderpet/sitemap.xml
