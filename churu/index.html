@@ -16,47 +16,43 @@
 <link rel="preload" as="image" href="face_lick.jpg">
 <link rel="preload" as="image" href="face_tongue.jpg">
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#f3e4cb;font-family:'Galmuri11','Galmuri9',sans-serif;
+  html,body{margin:0;height:100%;overflow:hidden;background:#3a3029;font-family:'Galmuri11','Galmuri9',sans-serif;
     -webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;color:#2b2026}
   body{cursor:none}
-  #bg{position:fixed;inset:-60px;background:url(face_idle.jpg) center/cover;filter:blur(30px) saturate(.9) brightness(.95)}
-  #stage{position:fixed;left:50%;top:50%;height:100vh;aspect-ratio:664/833;transform:translate(-50%,-50%) scale(var(--z,1));
-    transition:transform .18s ease-out}
+  #bg{position:fixed;inset:-60px;background:url(face_idle.jpg) center/cover;filter:blur(30px) brightness(.85)}
+  #stage{position:fixed;left:50%;top:50%;height:100vh;aspect-ratio:664/833;
+    transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(var(--z,1)) rotate(var(--r,0deg));
+    transition:transform .35s cubic-bezier(.3,.7,.4,1)}
   @media (max-aspect-ratio:3/4){#stage{height:auto;width:122vw}}
-  #stage img{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .06s}
+  #stage img,#stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #stage img{opacity:0;transition:opacity .12s}
   #stage img.on{opacity:1}
-  #stage.shake{animation:shk .16s linear}
+  #stage.shake{animation:shk .18s linear}
   @keyframes shk{0%{translate:0 0}25%{translate:-3px 2px}50%{translate:3px -1px}75%{translate:-2px -2px}100%{translate:0 0}}
 
-  #churu{position:fixed;left:0;top:0;width:clamp(56px,9vh,96px);aspect-ratio:1/5;pointer-events:none;transform-origin:50% 0;z-index:20;
-    filter:drop-shadow(4px 6px 0 rgba(0,0,0,.18))}
-  #churu svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;transition:transform .08s}
-  #churu.sq svg{transform:scaleX(.82)}
-  #paste{position:absolute;left:28%;top:-5%;width:44%;height:7%;background:#e7b07b;border:3px solid #6b3f22;border-radius:50% 50% 45% 45%;
-    opacity:0;transform:scale(.4);transition:.08s}
-  #churu.sq #paste{opacity:1;transform:scale(1)}
+  #cv{position:fixed;left:0;top:0;pointer-events:none;z-index:20}
 
   #hud{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:30;background:#fffaf0;border:3px solid #2b2026;
     box-shadow:4px 4px 0 #2b2026;padding:8px 14px;font-size:15px;white-space:nowrap;text-align:center}
   #hud b{font-family:'Galmuri11 Bold','Galmuri11',sans-serif}
-  #meter{margin-top:6px;height:10px;border:2px solid #2b2026;background:#fff}
-  #meter i{display:block;height:100%;background:#ffb547;width:100%;transition:width .15s}
   #title{font-size:12px;opacity:.75;margin-top:4px}
 
   #say{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:30;background:#2b2026;color:#fff;padding:9px 14px;
     font-size:16px;max-width:86vw;text-align:center;border-radius:2px;opacity:0;transition:opacity .2s}
   #say.on{opacity:1}
 
-  .fx{position:fixed;z-index:25;pointer-events:none;font-size:22px;animation:up 1s ease-out forwards;font-family:'Galmuri11 Bold','Galmuri11'}
-  @keyframes up{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),-90px) scale(1.25)}}
+  .fx{position:fixed;z-index:25;pointer-events:none;font-size:20px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);
+    animation:up 1s ease-out forwards;font-family:'Galmuri11 Bold','Galmuri11'}
+  @keyframes up{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),-80px) scale(1.2)}}
 
   .btn{position:fixed;z-index:40;bottom:16px;background:#fffaf0;border:3px solid #2b2026;box-shadow:3px 3px 0 #2b2026;
     padding:9px 12px;font:inherit;font-size:14px;color:#2b2026;text-decoration:none;cursor:pointer}
   .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #2b2026}
   #share{right:14px}
+  #wipe{right:14px;bottom:64px;display:none}
   #promo{left:14px;font-size:12px;max-width:44vw;line-height:1.35}
 
-  #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(243,228,203,.55);
+  #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(40,30,25,.45);
     backdrop-filter:blur(2px);cursor:auto}
   #intro .card{background:#fffaf0;border:4px solid #2b2026;box-shadow:6px 6px 0 #2b2026;padding:22px 22px 18px;text-align:center;max-width:320px;margin:16px}
   #intro h1{font-size:21px;margin:0 0 8px;font-family:'Galmuri11 Bold','Galmuri11'}
@@ -64,7 +60,7 @@
   #intro button{margin-top:12px;font:inherit;font-size:17px;padding:10px 18px;background:#ffb547;border:3px solid #2b2026;
     box-shadow:3px 3px 0 #2b2026;cursor:pointer}
   #intro small{display:block;margin-top:10px;font-size:11px;opacity:.6}
-  @media (max-width:520px){#hud{font-size:13px;padding:6px 10px}#say{font-size:14px;bottom:78px}.btn{font-size:12px;padding:7px 9px}}
+  @media (max-width:520px){#hud{font-size:13px;padding:6px 10px}#say{font-size:14px;bottom:78px}.btn{font-size:12px;padding:7px 9px}#wipe{bottom:56px}}
 </style>
 </head>
 <body>
@@ -73,53 +69,25 @@
   <img id="f_idle" class="on" src="face_idle.jpg" alt="카메라 코앞까지 다가온 하얀 아기 고양이 얼굴">
   <img id="f_tongue" src="face_tongue.jpg" alt="">
   <img id="f_lick" src="face_lick.jpg" alt="">
+  <canvas id="mess"></canvas>
 </div>
-
-<div id="churu">
-  <div id="paste"></div>
-  <svg viewBox="0 0 18 90" aria-hidden="true">
-    <!-- torn tip -->
-    <rect x="6" y="0" width="6" height="5" fill="#f2c79a"/>
-    <rect x="5" y="0" width="1" height="5" fill="#3a2a2a"/><rect x="12" y="0" width="1" height="5" fill="#3a2a2a"/>
-    <rect x="6" y="0" width="1" height="1" fill="#3a2a2a"/><rect x="8" y="0" width="1" height="1" fill="#3a2a2a"/><rect x="10" y="0" width="1" height="1" fill="#3a2a2a"/>
-    <!-- shoulder -->
-    <rect x="3" y="5" width="12" height="3" fill="#3a2a2a"/>
-    <!-- body -->
-    <rect x="2" y="8" width="14" height="74" fill="#3a2a2a"/>
-    <rect x="3" y="8" width="12" height="73" fill="#ffd25e"/>
-    <rect x="3" y="8" width="2" height="73" fill="#fff1b8"/>
-    <rect x="13" y="8" width="2" height="73" fill="#e9b23c"/>
-    <!-- label stripe -->
-    <rect x="3" y="24" width="12" height="20" fill="#fffaf0"/>
-    <rect x="3" y="24" width="12" height="1" fill="#e86a6a"/><rect x="3" y="43" width="12" height="1" fill="#e86a6a"/>
-    <!-- fish -->
-    <rect x="6" y="31" width="5" height="4" fill="#6fb6e8"/><rect x="5" y="32" width="1" height="2" fill="#6fb6e8"/>
-    <rect x="11" y="30" width="1" height="2" fill="#6fb6e8"/><rect x="11" y="34" width="1" height="2" fill="#6fb6e8"/><rect x="12" y="32" width="1" height="2" fill="#6fb6e8"/>
-    <rect x="7" y="32" width="1" height="1" fill="#2b2026"/>
-    <!-- hearts -->
-    <rect x="7" y="52" width="1" height="1" fill="#e86a6a"/><rect x="9" y="52" width="1" height="1" fill="#e86a6a"/><rect x="7" y="53" width="3" height="1" fill="#e86a6a"/><rect x="8" y="54" width="1" height="1" fill="#e86a6a"/>
-    <!-- crimp -->
-    <rect x="2" y="80" width="14" height="8" fill="#3a2a2a"/>
-    <rect x="3" y="81" width="12" height="6" fill="#f0bd45"/>
-    <rect x="3" y="83" width="12" height="1" fill="#c98f22"/><rect x="3" y="85" width="12" height="1" fill="#c98f22"/>
-  </svg>
-</div>
+<canvas id="cv"></canvas>
 
 <div id="hud">
   <div>츄르 <b id="cnt">0</b>개 진상 · 할짝 <b id="lk">0</b>회</div>
-  <div id="meter"><i id="left"></i></div>
   <div id="title">칭호: 캔따개 지망생</div>
 </div>
 <div id="say"></div>
 
 <a id="promo" class="btn" href="../" target="_blank" rel="noopener">주인님 있는 집 부럽다…<br>바탕화면에라도 모시려면 → 폴더펫</a>
+<button id="wipe" class="btn" type="button">🧻 입 닦아 드리기</button>
 <button id="share" class="btn" type="button">자랑하기 (X)</button>
 
 <div id="intro">
   <div class="card">
     <h1>고양이한테 츄르 주기</h1>
     <p>※ 고양이 없는 사람 전용 ※</p>
-    <p>츄르를 입 앞에 대고<br><b>꾹 누르고 있으면</b> 짜 드립니다<br>(폰은 입 근처를 꾹)</p>
+    <p>츄르를 입 앞에 대고<br><b>꾹 누르면 짜지고</b>, 고양이가 핥아 먹어요<br>(폰은 입 근처를 꾹)</p>
     <button id="go" type="button">츄르 뜯기 (찌익)</button>
     <small>AI로 만든 고양이예요. 진짜 고양이 아님 (슬픔)</small>
   </div>
@@ -128,118 +96,258 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const stage = $('stage'), churu = $('churu'), say = $('say');
+  const stage = $('stage'), say = $('say'), cv = $('cv'), cx = cv.getContext('2d'), mess = $('mess'), mx = mess.getContext('2d');
   const F = {idle: $('f_idle'), tongue: $('f_tongue'), lick: $('f_lick')};
   const MOUTH = {x: .5, y: .64};
-  const KEY = 'churu_v1';
-  let st = {cnt: 0, lk: 0, left: 100};
+  const KEY = 'churu_v2';
+  let st = {cnt: 0, lk: 0};
   try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const pick = a => a[Math.floor(Math.random() * a.length)];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
   const LINES = {
-    near: ['(츄르 냄새 맡으심)', '눈빛이 "빨리 짜라"임', '주인님이 기다리신다. 손 떨림', '꾹 눌러서 짜 드려야 함', '(동공 확장)'],
+    near: ['(츄르 냄새 맡으심)', '코가 벌름벌름', '눈빛이 "빨리 짜라"임', '꾹 눌러서 짜 드려야 함', '(동공 확장)'],
     lick: ['할짝할짝할짝', '영광입니다 주인님', '제 월급은 이렇게 쓰입니다', '혀 까슬까슬하다던데 화면이라 모름 ㅠ',
-           '이 순간을 위해 출근함', '그르릉 (환청)', '오늘도 아름다우십니다', '천천히 드세요 다 드릴게요', '캔따개 인생 보람참'],
-    done: ['츄르 1개 끝. 다음 거 뜯는다 (찌익)', '다 드셨다… 바로 다음 츄르 대령', '빈 츄르 껍데기만 남음. 리필 갑니다'],
+           '이 순간을 위해 출근함', '그르릉 (환청)', '천천히 드세요 다 드릴게요', '캔따개 인생 보람참'],
+    mess: ['입에 묻었다 ㅠㅠㅠ 귀여워', '수염에 츄르 묻음 (심장 아픔)', '턱에 묻히고 드심', '코에 묻었는데 모르심'],
+    empty: ['츄르 다 짰다… 껍데기만 남음', '납작해진 츄르 (슬픔)'],
     idle: ['츄르 어디 갔냐옹 (째려봄)', '캔따개 어디 감?', '…(무언의 압박)', '츄르 안 주면 무시당함 (원래도 당함)']
   };
   const TITLES = [[0, '캔따개 지망생'], [3, '수습 캔따개'], [10, '정규직 캔따개'], [30, '츄르 장인'], [100, '명예 집사 (고양이는 없음)']];
   const titleOf = n => TITLES.filter(t => n >= t[0]).pop()[1];
-
-  function render() {
-    $('cnt').textContent = st.cnt; $('lk').textContent = st.lk;
-    $('left').style.width = st.left + '%';
-    $('title').textContent = '칭호: ' + titleOf(st.cnt);
-  }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  function render() { $('cnt').textContent = st.cnt; $('lk').textContent = st.lk; $('title').textContent = '칭호: ' + titleOf(st.cnt); }
 
   let face = 'idle';
   function show(k) { if (k === face) return; F[face].classList.remove('on'); F[k].classList.add('on'); face = k; }
-
   let sayT = 0, lastSay = '';
-  function talk(t, ms = 1600) {
+  function talk(t, ms = 1700) {
     if (t === lastSay && say.classList.contains('on')) return;
     lastSay = t; say.textContent = t; say.classList.add('on');
     clearTimeout(sayT); sayT = setTimeout(() => say.classList.remove('on'), ms);
   }
-
   function fx(txt, x, y) {
     const d = document.createElement('div'); d.className = 'fx'; d.textContent = txt;
-    d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+    d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.setProperty('--dx', rnd(-40, 40) + 'px');
     document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
   }
 
-  const mouth = () => { const r = stage.getBoundingClientRect(); return {x: r.left + r.width * MOUTH.x, y: r.top + r.height * MOUTH.y, w: r.width}; };
+  /* ---------- sizes ---------- */
+  let DPR = 1, TW = 70, TL = 330;            // tube width / length in css px
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    cv.width = innerWidth * DPR; cv.height = innerHeight * DPR;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    const r = stage.getBoundingClientRect();
+    TW = Math.max(46, Math.min(84, r.width * .1)); TL = TW * 4.6;
+    mess.width = 664; mess.height = 833; drawMess();
+  }
+  addEventListener('resize', resize);
 
-  let px = innerWidth * .7, py = innerHeight * .8, down = false, started = false, near = false, lastMove = performance.now();
-  function place() {
-    churu.style.transform = `translate(${px - churu.offsetWidth / 2}px, ${py}px) rotate(-32deg)`;
+  /* ---------- churu state ---------- */
+  let left = 1, blob = 0;                     // remaining paste (0..1), paste blob at tip (0..1)
+  let drips = [];
+  const PASTE = ['#c98a4b', '#e0a866', '#f3cf98'];
+
+  function pasteBlob(x, y, r, wob) {
+    cx.save(); cx.translate(x, y);
+    cx.beginPath();
+    for (let i = 0; i <= 20; i++) {
+      const a = i / 20 * Math.PI * 2, rr = r * (1 + .12 * Math.sin(a * 3 + wob) + (a > Math.PI ? .15 * Math.sin(a) : 0));
+      cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr * .85);
+    }
+    const g = cx.createRadialGradient(-r * .3, -r * .35, r * .1, 0, 0, r * 1.1);
+    g.addColorStop(0, PASTE[2]); g.addColorStop(.45, PASTE[1]); g.addColorStop(1, PASTE[0]);
+    cx.fillStyle = g; cx.fill();
+    cx.fillStyle = 'rgba(255,255,255,.7)'; cx.beginPath(); cx.ellipse(-r * .3, -r * .35, r * .22, r * .13, -.5, 0, 7); cx.fill();
+    cx.restore();
   }
-  function onMove(e) {
-    px = e.clientX; py = e.clientY; lastMove = performance.now(); place();
+
+  function drawTube(px, py, now) {
+    const w = TW, L = TL, ang = -0.5 + Math.sin(now / 900) * .02;
+    cx.save(); cx.scale(DPR, DPR); cx.translate(px, py); cx.rotate(ang);
+    // shadow
+    cx.save(); cx.translate(8, 12); cx.fillStyle = 'rgba(0,0,0,.18)'; cx.filter = 'blur(6px)';
+    cx.fillRect(-w / 2, 10, w, L); cx.restore();
+
+    const neck = w * .45, top = 0, shoulder = w * .5;
+    const fullTo = shoulder + (L - shoulder) * left;      // plump part from top down to here, below is squeezed flat
+    // flat (empty) part
+    if (fullTo < L) {
+      const fw = w * 1.08;
+      const g = cx.createLinearGradient(-fw / 2, 0, fw / 2, 0);
+      g.addColorStop(0, '#d8d3c8'); g.addColorStop(.5, '#f4f1ea'); g.addColorStop(1, '#cfc9bd');
+      cx.fillStyle = g; cx.beginPath(); cx.moveTo(-w / 2, fullTo);
+      cx.lineTo(-fw / 2, fullTo + 14); cx.lineTo(-fw / 2, L); cx.lineTo(fw / 2, L); cx.lineTo(fw / 2, fullTo + 14); cx.lineTo(w / 2, fullTo); cx.fill();
+      cx.strokeStyle = 'rgba(120,110,95,.35)'; cx.lineWidth = 1;
+      for (let y = fullTo + 18; y < L - 6; y += 11) { cx.beginPath(); cx.moveTo(-fw / 2 + 3, y); cx.quadraticCurveTo(0, y + ((y * 7) % 5) - 2, fw / 2 - 3, y + 2); cx.stroke(); }
+    }
+    // plump part (cylinder shading)
+    const g2 = cx.createLinearGradient(-w / 2, 0, w / 2, 0);
+    g2.addColorStop(0, '#cfc7b8'); g2.addColorStop(.22, '#fffdf8'); g2.addColorStop(.6, '#f1ebe0'); g2.addColorStop(1, '#b9b09f');
+    cx.fillStyle = g2; cx.beginPath();
+    cx.moveTo(-neck / 2, top); cx.lineTo(neck / 2, top); cx.quadraticCurveTo(w / 2, top + shoulder * .3, w / 2, shoulder);
+    cx.lineTo(w / 2, fullTo); cx.lineTo(-w / 2, fullTo); cx.lineTo(-w / 2, shoulder); cx.quadraticCurveTo(-w / 2, top + shoulder * .3, -neck / 2, top);
+    cx.fill();
+    // label band (printed) only where it lies in the tube; squeezed part shows it flatter
+    const b1 = L * .34, b2 = L * .58;
+    cx.save(); cx.beginPath(); cx.rect(-w * .6, b1, w * 1.2, b2 - b1); cx.clip();
+    const g3 = cx.createLinearGradient(-w / 2, 0, w / 2, 0);
+    g3.addColorStop(0, '#d9707a'); g3.addColorStop(.25, '#ff9aa2'); g3.addColorStop(1, '#c75e69');
+    cx.fillStyle = g3; cx.fillRect(-w * .6, b1, w * 1.2, b2 - b1);
+    cx.fillStyle = 'rgba(255,255,255,.92)';             // fish
+    const fy = (b1 + b2) / 2;
+    cx.beginPath(); cx.ellipse(-2, fy, w * .22, w * .12, 0, 0, 7); cx.fill();
+    cx.beginPath(); cx.moveTo(w * .16, fy); cx.lineTo(w * .3, fy - w * .1); cx.lineTo(w * .3, fy + w * .1); cx.fill();
+    cx.fillStyle = '#c75e69'; cx.beginPath(); cx.arc(-w * .13, fy - 2, 2, 0, 7); cx.fill();
+    cx.restore();
+    cx.fillStyle = '#7a6a55'; cx.font = `${Math.round(w * .2)}px Galmuri11, sans-serif`; cx.textAlign = 'center';
+    if (b2 + 20 < fullTo + 30) { cx.save(); cx.translate(0, b2 + w * .45); cx.fillText('참치', 0, 0); cx.restore(); }
+    // bottom seal
+    cx.fillStyle = '#d6cfc2'; cx.fillRect(-w * .54, L - 10, w * 1.08, 10);
+    cx.strokeStyle = 'rgba(0,0,0,.08)'; for (let i = -w * .5; i < w * .5; i += 4) { cx.beginPath(); cx.moveTo(i, L - 10); cx.lineTo(i, L); cx.stroke(); }
+    // torn tip
+    cx.fillStyle = '#f7f3ea'; cx.beginPath(); cx.moveTo(-neck / 2, top + 4);
+    for (let i = 0; i <= 6; i++) cx.lineTo(-neck / 2 + neck * i / 6, top + (i % 2 ? -3 : 2));
+    cx.lineTo(neck / 2, top + 6); cx.fill();
+    cx.fillStyle = PASTE[0]; cx.beginPath(); cx.ellipse(0, top + 1, neck * .32, 3, 0, 0, 7); cx.fill();
+    cx.restore();
+    // paste blob at tip (screen space)
+    if (blob > .02) pasteBlob(px * DPR + 0, py * DPR - (6 + blob * 10) * DPR, (5 + blob * 15) * DPR, now / 300);
   }
-  addEventListener('pointermove', onMove, {passive: true});
-  addEventListener('pointerdown', e => {
-    if (!started || e.target.closest('.btn')) return;
-    onMove(e); down = true; churu.classList.add('sq');
-  });
-  const up = () => { down = false; churu.classList.remove('sq'); };
+
+  /* ---------- mess on the cat (stage coords 664x833) ---------- */
+  let smears = [];
+  function addSmear(sx, sy) {
+    const n = 2 + (Math.random() * 3 | 0), pts = [];
+    for (let i = 0; i < n; i++) pts.push([sx + rnd(-16, 16), sy + rnd(-8, 8), rnd(8, 15)]);
+    smears.push({pts, a: 1}); if (smears.length > 14) smears.shift();
+    drawMess(); $('wipe').style.display = 'block';
+  }
+  function drawMess() {
+    mx.clearRect(0, 0, 664, 833);
+    for (const s of smears) {
+      mx.globalAlpha = s.a * .92;
+      for (const [x, y, r] of s.pts) {
+        const g = mx.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
+        g.addColorStop(0, '#f2cc94'); g.addColorStop(.6, '#d99b5b'); g.addColorStop(1, 'rgba(190,125,65,0)');
+        mx.fillStyle = g; mx.beginPath(); mx.ellipse(x, y, r, r * .8, 0, 0, 7); mx.fill();
+        mx.fillStyle = 'rgba(255,255,255,.55)'; mx.beginPath(); mx.ellipse(x - r * .3, y - r * .35, r * .25, r * .14, -.4, 0, 7); mx.fill();
+      }
+    }
+    mx.globalAlpha = 1;
+  }
+  function lickClean() {                      // cat licks the smear nearest to the mouth
+    if (!smears.length) return;
+    const m = [664 * MOUTH.x, 833 * MOUTH.y];
+    let bi = 0, bd = 1e9;
+    smears.forEach((s, i) => { const d = Math.hypot(s.pts[0][0] - m[0], s.pts[0][1] - m[1]); if (d < bd) { bd = d; bi = i; } });
+    const s = smears[bi];
+    if (bd > 120) return;
+    s.a -= .5; if (s.a <= 0) smears.splice(bi, 1);
+    drawMess(); if (!smears.length) $('wipe').style.display = 'none';
+  }
+
+  /* ---------- input ---------- */
+  let px = innerWidth * .72, py = innerHeight * .78, down = false, started = false, lastMove = performance.now(), overBtn = false;
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; lastMove = performance.now(); }, {passive: true});
+  addEventListener('pointerdown', e => { if (!started || e.target.closest('.btn')) return; px = e.clientX; py = e.clientY; down = true; });
+  const up = () => down = false;
   addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('blur', up);
   document.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
-  document.querySelectorAll('.btn').forEach(b => {
-    b.addEventListener('pointerenter', () => churu.style.opacity = .25);
-    b.addEventListener('pointerleave', () => churu.style.opacity = 1);
-  });
+  document.querySelectorAll('.btn').forEach(b => { b.addEventListener('pointerenter', () => overBtn = true); b.addEventListener('pointerleave', () => overBtn = false); });
 
-  let phase = 0, acc = 0, prev = performance.now(), idleSaid = 0;
+  const mouth = () => { const r = stage.getBoundingClientRect(); return {x: r.left + r.width * MOUTH.x, y: r.top + r.height * MOUTH.y, w: r.width, h: r.height, l: r.left, t: r.top}; };
+
+  /* ---------- main loop ---------- */
+  let acc = 0, phase = 0, prev = performance.now(), idleSaid = 0, lastNear = false, emptySaid = false, breath = 0;
   function loop(now) {
-    const dt = now - prev; prev = now;
+    const dt = Math.min(50, now - prev); prev = now; breath += dt;
+    cx.clearRect(0, 0, cv.width, cv.height);
     if (started) {
-      const m = mouth(), dist = Math.hypot(px - m.x, py - m.y);
-      near = dist < m.w * .2;
-      if (near && down) {
+      const m = mouth(), dist = Math.hypot(px - m.x, py - (m.y - 10)), near = dist < m.w * .2;
+
+      // squeeze
+      if (down && left > 0) {
+        const q = Math.min(left, dt * .00011);
+        left -= q; blob = Math.min(1.25, blob + q * 22);
+        if (left <= 0 && !emptySaid) { emptySaid = true; talk(pick(LINES.empty)); }
+      }
+      // drip when blob is big and not being eaten
+      if (blob > 1 && !near && Math.random() < .03) { blob -= .25; drips.push({x: px, y: py, vy: 0, r: rnd(4, 7)}); }
+
+      // cat
+      if (near && blob > .05) {
         acc += dt;
-        if (acc > 170) {
+        if (acc > 230) {
           acc = 0; phase ^= 1;
           show(phase ? 'lick' : 'tongue');
           if (phase) {
-            st.lk++; st.left -= 5;
-            stage.style.setProperty('--z', 1.045);
-            setTimeout(() => stage.style.setProperty('--z', 1), 120);
-            if (Math.random() < .55) fx(pick(['할짝', '쩝', '냠', '♥', '♥']), m.x + (Math.random() * 60 - 30), m.y - m.w * .05);
-            if (st.lk % 6 === 1) talk(pick(LINES.lick));
-            if (st.left <= 0) {
-              st.cnt++; st.left = 100;
-              stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
-              for (let i = 0; i < 6; i++) setTimeout(() => fx('♥', m.x + (Math.random() * 200 - 100), m.y - m.w * .25 + Math.random() * 40), i * 60);
-              talk(`츄르 ${st.cnt}개째 진상 완료! ` + pick(LINES.done).replace(/^츄르 1개 끝\. /, ''), 2200);
-              if (TITLES.some(t => t[0] === st.cnt && t[0] > 0)) setTimeout(() => talk(`승진! 칭호: ${titleOf(st.cnt)}`, 2400), 2300);
-            }
+            blob = Math.max(0, blob - .2); st.lk++;
+            if (Math.random() < .5) fx(pick(['할짝', '쩝', '냠', '♥']), m.x + rnd(-40, 40), m.y - m.w * .08);
+            if (Math.random() < .3) {             // some gets on the face
+              const sx = Math.max(250, Math.min(420, (px - m.l) / m.w * 664 + rnd(-40, 40)));
+              const sy = Math.max(470, Math.min(600, (py - m.t) / m.h * 833 + rnd(-20, 25)));
+              addSmear(sx, sy);
+              if (Math.random() < .4) talk(pick(LINES.mess));
+            } else if (st.lk % 5 === 1) talk(pick(LINES.lick));
+            if (st.lk % 4 === 0) lickClean();
             render(); save();
           }
         }
+        stage.style.setProperty('--z', 1.07); stage.style.setProperty('--r', (Math.sin(now / 160) * .6) + 'deg');
       } else if (near) {
-        acc = 0; show('tongue');
-        if (now - lastMove < 300 && Math.random() < .01) talk(pick(LINES.near));
+        acc = 0; show(blob > .05 ? 'tongue' : 'tongue');
+        stage.style.setProperty('--z', 1.05); stage.style.setProperty('--r', '0deg');
+        if (!lastNear) talk(left > 0 ? pick(LINES.near) : '다 먹었다… 새 츄르 뜯어 드려야 함', 1500);
+        if (Math.random() < .01) lickClean();
       } else {
         acc = 0; show('idle');
-        if (now - lastMove > 5000 && now - idleSaid > 6000) { idleSaid = now; talk(pick(LINES.idle), 2000); }
+        stage.style.setProperty('--z', 1 + Math.sin(breath / 1400) * .008); stage.style.setProperty('--r', '0deg');
+        if (now - lastMove > 5000 && now - idleSaid > 7000) { idleSaid = now; talk(pick(LINES.idle), 2000); }
       }
+      // lean toward the churu
+      const k = near ? .06 : .02;
+      stage.style.setProperty('--dx', ((px - m.x) * k) + 'px'); stage.style.setProperty('--dy', ((py - m.y) * k * .6) + 'px');
+      lastNear = near;
+
+      // churu finished
+      if (left <= 0 && blob <= .05) {
+        st.cnt++; left = 1; blob = 0; emptySaid = false; render(); save();
+        stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
+        for (let i = 0; i < 6; i++) setTimeout(() => fx('♥', m.x + rnd(-110, 110), m.y - m.w * .3 + rnd(0, 40)), i * 70);
+        talk(`츄르 ${st.cnt}개째 완료! 새 츄르 뜯는다 (찌익)`, 2200);
+        if (TITLES.some(t => t[0] === st.cnt && t[0] > 0)) setTimeout(() => talk(`승진! 칭호: ${titleOf(st.cnt)}`, 2400), 2300);
+      }
+
+      // drips
+      for (const d of drips) { d.vy += dt * .002; d.y += d.vy * dt; }
+      drips = drips.filter(d => d.y < innerHeight + 20);
+      cx.save();
+      for (const d of drips) pasteBlob(d.x * DPR, d.y * DPR, d.r * DPR, 0);
+      cx.restore();
+
+      cx.globalAlpha = overBtn ? .3 : 1;
+      drawTube(px, py, now);
+      cx.globalAlpha = 1;
     }
     requestAnimationFrame(loop);
   }
 
   $('go').addEventListener('click', e => {
-    e.stopPropagation();
-    $('intro').remove(); started = true;
+    e.stopPropagation(); $('intro').remove(); started = true;
     talk('츄르를 입 앞에 대고 꾹 누르세요', 2200);
+  });
+  $('wipe').addEventListener('click', () => {
+    smears = []; drawMess(); $('wipe').style.display = 'none';
+    talk(pick(['(싫어하심) 죄송합니다 주인님', '닦아 드렸더니 째려보심', '물티슈 거부하심 ㅠ 그래도 깨끗']), 1800);
   });
   $('share').addEventListener('click', () => {
     const t = `고양이 없어서 화면 속 고양이한테 츄르 ${st.cnt}개 바침🐾\n(칭호: ${titleOf(st.cnt)})\n`;
     open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent('https://tpcmsk0806-cpu.github.io/folderpet/churu/'), '_blank', 'noopener');
   });
 
-  place(); render(); requestAnimationFrame(loop);
+  resize(); render(); requestAnimationFrame(loop);
 })();
 </script>
 </body>
