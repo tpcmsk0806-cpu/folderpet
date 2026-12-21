@@ -230,8 +230,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 16px 34px
 <section id="price" style="background:var(--sky)"><div class="wrap">
  <h2>같은 아이, 두 가지 스타일</h2>
  <div class="styles">
-  <div class="st hd"><span class="off">최대 51% 할인</span><img class="px" src="g/cute_horong_sit.gif" alt="단순형 호롱이"><h3>단순형</h3><div class="pks"><div class="pk"><span class="pn">기본<small>동작 5</small></span><s>39,000</s><span class="pc">51%</span><b>19,000<small>원</small></b></div><div class="pk"><span class="pn">풀 패키지<small>동작 8</small></span><s>49,000</s><span class="pc">41%</span><b>29,000<small>원</small></b></div></div><div class="strip gingham"></div></div>
-  <div class="st hd2"><span class="off">최대 51% 할인</span><img class="px" src="g/real_horong_sit.gif" alt="사실형 호롱이"><h3>사실형</h3><div class="pks"><div class="pk"><span class="pn">기본<small>동작 5</small></span><s>39,000</s><span class="pc">51%</span><b>19,000<small>원</small></b></div><div class="pk"><span class="pn">풀 패키지<small>동작 8</small></span><s>49,000</s><span class="pc">41%</span><b>29,000<small>원</small></b></div></div><div class="strip gingham"></div></div>
+  <div class="st hd"><span class="off">최대 51% 할인</span><img class="px" src="g/cute_horong_sit.gif" alt="단순형 호롱이"><h3>단순형</h3><div class="pks"><div class="pk"><span class="pn">기본<small>동작 5</small></span><s>39,000</s><span class="pc">51%</span><b>19,000<small>원</small></b></div><div class="pk"><span class="pn">풀 패키지<small>동작 8 + 맞춤 동작 1</small></span><s>49,000</s><span class="pc">51%</span><b>24,000<small>원</small></b></div></div><div class="strip gingham"></div></div>
+  <div class="st hd2"><span class="off">최대 51% 할인</span><img class="px" src="g/real_horong_sit.gif" alt="사실형 호롱이"><h3>사실형</h3><div class="pks"><div class="pk"><span class="pn">기본<small>동작 5</small></span><s>39,000</s><span class="pc">51%</span><b>19,000<small>원</small></b></div><div class="pk"><span class="pn">풀 패키지<small>동작 8 + 맞춤 동작 1</small></span><s>49,000</s><span class="pc">51%</span><b>24,000<small>원</small></b></div></div><div class="strip gingham"></div></div>
  </div>
  <div class="diff hd">
   <div class="dl"><b>기본</b><span class="cnt">동작 5</span></div>
@@ -250,7 +250,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 16px 34px
 
 <section id="review"><div class="wrap">
  <h2>받으신 분들 이야기</h2>
- <p class="revnote">먼저 받아 본 보호자들이 보내 준 반응이에요</p>
  <div id="revs"></div>
 </div></section>
 
@@ -275,10 +274,8 @@ const $=id=>document.getElementById(id);
 // 후기: 손님이 카톡으로 보내 준 후기를 허락받고 여기에 한 줄씩 추가 (사진은 reviews/ 폴더)
 // 예: {who:'호롱이 집사', pet:'턱시도 고양이 · 단순형', text:'...', img:'reviews/r1.jpg'}
 const REVIEWS=[
- {who:'강아지 보호자',pet:'푸들',text:'발라당 미치겠다… 울고 싶음. 컴퓨터 켤 때마다 비명 질러요, 너무 귀여워서',img:'g/cute_river_belly.gif'},
- {who:'강아지 보호자',pet:'푸들',text:'폴더 안에 꼬리만 남겨 두고 숨는 거 진짜… 귀여운 폭력성 생길 듯',img:'g/cute_river_walk.gif'},
- {who:'고양이 보호자',pet:'장모샴',text:'기지개를 펴… 냥모나이트도 해… 하 진짜 너무 귀여움',img:'g/cute_leo_stretch.gif'},
- {who:'고양이 보호자',pet:'장모샴',text:'너무너무 행복해졌어요. 어떻게 이런 깜찍한 생각을…',img:'g/cute_leo_sleep.gif'}
+ {who:'강아지 보호자',pet:'푸들',text:'발라당 미치겠다… 울고 싶음. 컴퓨터 켤 때마다 비명 질러요, 너무 귀여워서. 폴더 안에 꼬리만 남겨 두고 숨는 거 진짜… 귀여운 폭력성 생길 듯',img:'g/cute_river_belly.gif'},
+ {who:'고양이 보호자',pet:'장모샴',text:'기지개를 펴… 냥모나이트도 해… 너무너무 행복해졌어요. 어떻게 이런 깜찍한 생각을…',img:'g/cute_leo_stretch.gif'}
 ];
 (()=>{const box=$('revs'),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  if(!REVIEWS.length){box.innerHTML='<div class="rev0 hd"><img src="g/t_horong_groom.gif" alt=""><div>아직 첫 후기를 기다리고 있어요</div><div>받아 보신 뒤 후기를 보내 주시면 <b>우리 아이가 그려진 휴대폰 배경화면</b>을 선물로 드려요</div><a class="order" href="https://pf.kakao.com/_lPBDX/chat" target="_blank" rel="noopener">카톡으로 후기 보내기</a></div>';return}
