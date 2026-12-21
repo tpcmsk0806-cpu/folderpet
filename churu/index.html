@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tpcmsk0806-cpu.github.io/folderpet/churu/og.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
-<link rel="preload" as="image" href="hand.png">
+<link rel="preload" as="image" href="hand.png"><link rel="preload" as="image" href="tube.png">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#2f2924;font-family:'Galmuri11','Galmuri9',sans-serif;
     -webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;color:#2b2026}
@@ -26,6 +26,7 @@
   #fxc{position:fixed;left:0;top:0;pointer-events:none;z-index:21}
   #hand{position:fixed;left:0;top:0;pointer-events:none;z-index:20;opacity:0;transform-origin:0 0;will-change:transform;
     filter:drop-shadow(10px 18px 18px rgba(0,0,0,.35))}
+  #hand img{position:absolute;left:0;top:0;width:100%;display:block}
 
   #hud{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:30;background:rgba(255,250,240,.94);border:3px solid #2b2026;
     box-shadow:4px 4px 0 #2b2026;padding:8px 14px;font-size:15px;white-space:nowrap;text-align:center}
@@ -65,7 +66,7 @@
   <video id="vid" src="lick.mp4" poster="poster.jpg" muted playsinline preload="auto"></video>
 </div>
 <canvas id="fxc"></canvas>
-<img id="hand" src="hand.png" alt="">
+<div id="hand"><img id="tube" src="tube.png" alt=""><img src="hand.png" alt=""></div>
 
 <div id="hud">
   <div>츄르 <b id="cnt">0</b>개 진상 · 할짝 <b id="lk">0</b>회</div>
@@ -92,7 +93,9 @@
   const $ = id => document.getElementById(id);
   const stage = $('stage'), vid = $('vid'), hand = $('hand'), say = $('say'), fc = $('fxc'), fx2 = fc.getContext('2d');
   const MOUTH = {x: .515, y: .615};                 // mouth position in the video (fraction of stage)
-  const TIP = {x: 14, y: 30, w: 419};             // paste tip inside hand.png (px at natural size)
+  const TIP = {x: 14, y: 30, w: 419};
+  const AX = {x: .406, y: .914}, SLIDE = 74;      // tube axis; how far the tube top sinks when empty
+  const tube = $('tube');             // paste tip inside hand.png (px at natural size)
   const REST = [.2, 1.1, 1.67, 2.25, 2.7, 3.17, 3.62, 4.12, 4.9, 5.45, 6.1, 7, 7.7];   // frames where the mouth is closed
   const LICKS = [.46, 1.29, 1.88, 2.42, 2.92, 3.38, 3.83, 4.33, 5.08, 5.67, 6.5, 7.17];
   const KEY = 'churu_v3';
@@ -189,13 +192,14 @@
       }
       if (blob > 1 && !near && Math.random() < .02) { blob -= .2; drips.push({x: px, y: py, vy: 0, r: rnd(4, 7) * HS * 2}); }
 
-      if (near && blob > .04) {
+      if (near && down && blob > .04) {
         startEating();
         blob = Math.max(0, blob - dt * .00022);
         if (!lastNear) talk(pick(LINES.lick));
       } else {
         stopEating();
         if (near && !lastNear) talk(left > 0 ? pick(LINES.near) : '다 먹었다… 새 츄르 뜯어 드려야 함', 1500);
+        if (near && !down && blob > .04 && now - idleSaid > 4000) { idleSaid = now; talk(pick(['꾹 눌러서 짜 줘야 먹음', '(츄르 노려보는 중)', '눌러라 캔따개여']), 1500); }
         if (!near && now - lastMove > 6000 && now - idleSaid > 8000) { idleSaid = now; talk(pick(LINES.idle), 2000); }
       }
       lastNear = near;
@@ -226,7 +230,9 @@
       // hand: tip follows pointer, slight tilt and squeeze
       const tilt = (px / innerWidth - .5) * 10 + (down ? -2 : 0), sq = down ? .975 : 1;
       hand.style.opacity = over ? .35 : 1;
-      hand.style.transform = `translate(${px}px, ${py}px) rotate(${tilt}deg) scale(${sq}) translate(${-TIP.x * HS}px, ${-TIP.y * HS}px)`;
+      const sl = (1 - left) * SLIDE, tx = TIP.x + AX.x * sl, ty = TIP.y + AX.y * sl;
+      tube.style.transform = `translate(${AX.x * sl * HS}px, ${AX.y * sl * HS}px)`;
+      hand.style.transform = `translate(${px}px, ${py}px) rotate(${tilt}deg) scale(${sq}) translate(${-tx * HS}px, ${-ty * HS}px)`;
 
       // paste blob + drips
       for (const d of drips) { d.vy += dt * .0022; d.y += d.vy * dt; }
