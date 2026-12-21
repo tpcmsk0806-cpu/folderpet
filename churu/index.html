@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>고양이한테 츄르 주기 (고양이 없는 사람 전용)</title>
-<meta name="description" content="고양이 없는 사람 전용. 화면 속 고양이 얼굴 앞에서 츄르를 짜 드리는 무료 1인칭 시뮬레이터.">
+<meta name="description" content="고양이 없는 사람 전용. 화면 속 아기 고양이 코앞에서 츄르를 짜 드리는 무료 1인칭 시뮬레이터.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="고양이한테 츄르 주기 (고양이 없는 사람 전용)">
 <meta property="og:description" content="고양이가 없어서 화면 속 고양이한테 츄르 짜 드리는 중 🐾 무료">
@@ -13,17 +13,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tpcmsk0806-cpu.github.io/folderpet/churu/og.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
-<link rel="preload" as="image" href="face_lick.png">
-<link rel="preload" as="image" href="face_tongue.png">
+<link rel="preload" as="image" href="face_lick.jpg">
+<link rel="preload" as="image" href="face_tongue.jpg">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#f3e4cb;font-family:'Galmuri11','Galmuri9',sans-serif;
     -webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;color:#2b2026}
   body{cursor:none}
-  #bg{position:fixed;inset:-60px;background:url(face_idle.png) center/cover;filter:blur(30px) saturate(.9) brightness(.95)}
+  #bg{position:fixed;inset:-60px;background:url(face_idle.jpg) center/cover;filter:blur(30px) saturate(.9) brightness(.95)}
   #stage{position:fixed;left:50%;top:50%;height:100vh;aspect-ratio:664/833;transform:translate(-50%,-50%) scale(var(--z,1));
     transition:transform .18s ease-out}
   @media (max-aspect-ratio:3/4){#stage{height:auto;width:122vw}}
-  #stage img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0;pointer-events:none}
+  #stage img{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .06s}
   #stage img.on{opacity:1}
   #stage.shake{animation:shk .16s linear}
   @keyframes shk{0%{translate:0 0}25%{translate:-3px 2px}50%{translate:3px -1px}75%{translate:-2px -2px}100%{translate:0 0}}
@@ -70,9 +70,9 @@
 <body>
 <div id="bg"></div>
 <div id="stage">
-  <img id="f_idle" class="on" src="face_idle.png" alt="정면을 보는 턱시도 고양이 얼굴">
-  <img id="f_tongue" src="face_tongue.png" alt="">
-  <img id="f_lick" src="face_lick.png" alt="">
+  <img id="f_idle" class="on" src="face_idle.jpg" alt="카메라 코앞까지 다가온 하얀 아기 고양이 얼굴">
+  <img id="f_tongue" src="face_tongue.jpg" alt="">
+  <img id="f_lick" src="face_lick.jpg" alt="">
 </div>
 
 <div id="churu">
@@ -121,7 +121,7 @@
     <p>※ 고양이 없는 사람 전용 ※</p>
     <p>츄르를 입 앞에 대고<br><b>꾹 누르고 있으면</b> 짜 드립니다<br>(폰은 입 근처를 꾹)</p>
     <button id="go" type="button">츄르 뜯기 (찌익)</button>
-    <small>그림은 직접 만든 도트 고양이예요. 진짜 고양이 아님 (슬픔)</small>
+    <small>AI로 만든 고양이예요. 진짜 고양이 아님 (슬픔)</small>
   </div>
 </div>
 
@@ -130,7 +130,7 @@
   const $ = id => document.getElementById(id);
   const stage = $('stage'), churu = $('churu'), say = $('say');
   const F = {idle: $('f_idle'), tongue: $('f_tongue'), lick: $('f_lick')};
-  const MOUTH = {x: .508, y: .77};
+  const MOUTH = {x: .5, y: .64};
   const KEY = 'churu_v1';
   let st = {cnt: 0, lk: 0, left: 100};
   try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
