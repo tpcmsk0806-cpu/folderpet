@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>고양이한테 츄르 주기 (고양이 없는 사람 전용)</title>
+<meta name="description" content="고양이 없는 사람 전용. 화면 속 고양이 얼굴 앞에서 츄르를 짜 드리는 무료 1인칭 시뮬레이터.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="고양이한테 츄르 주기 (고양이 없는 사람 전용)">
+<meta property="og:description" content="고양이가 없어서 화면 속 고양이한테 츄르 짜 드리는 중 🐾 무료">
+<meta property="og:image" content="https://tpcmsk0806-cpu.github.io/folderpet/churu/og.jpg">
+<meta property="og:url" content="https://tpcmsk0806-cpu.github.io/folderpet/churu/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tpcmsk0806-cpu.github.io/folderpet/churu/og.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="preload" as="image" href="face_lick.png">
+<link rel="preload" as="image" href="face_tongue.png">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#f3e4cb;font-family:'Galmuri11','Galmuri9',sans-serif;
+    -webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;color:#2b2026}
+  body{cursor:none}
+  #bg{position:fixed;inset:-60px;background:url(face_idle.png) center/cover;filter:blur(30px) saturate(.9) brightness(.95)}
+  #stage{position:fixed;left:50%;top:50%;height:100vh;aspect-ratio:664/833;transform:translate(-50%,-50%) scale(var(--z,1));
+    transition:transform .18s ease-out}
+  @media (max-aspect-ratio:3/4){#stage{height:auto;width:122vw}}
+  #stage img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0;pointer-events:none}
+  #stage img.on{opacity:1}
+  #stage.shake{animation:shk .16s linear}
+  @keyframes shk{0%{translate:0 0}25%{translate:-3px 2px}50%{translate:3px -1px}75%{translate:-2px -2px}100%{translate:0 0}}
+
+  #churu{position:fixed;left:0;top:0;width:clamp(56px,9vh,96px);aspect-ratio:1/5;pointer-events:none;transform-origin:50% 0;z-index:20;
+    filter:drop-shadow(4px 6px 0 rgba(0,0,0,.18))}
+  #churu svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;transition:transform .08s}
+  #churu.sq svg{transform:scaleX(.82)}
+  #paste{position:absolute;left:28%;top:-5%;width:44%;height:7%;background:#e7b07b;border:3px solid #6b3f22;border-radius:50% 50% 45% 45%;
+    opacity:0;transform:scale(.4);transition:.08s}
+  #churu.sq #paste{opacity:1;transform:scale(1)}
+
+  #hud{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:30;background:#fffaf0;border:3px solid #2b2026;
+    box-shadow:4px 4px 0 #2b2026;padding:8px 14px;font-size:15px;white-space:nowrap;text-align:center}
+  #hud b{font-family:'Galmuri11 Bold','Galmuri11',sans-serif}
+  #meter{margin-top:6px;height:10px;border:2px solid #2b2026;background:#fff}
+  #meter i{display:block;height:100%;background:#ffb547;width:100%;transition:width .15s}
+  #title{font-size:12px;opacity:.75;margin-top:4px}
+
+  #say{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:30;background:#2b2026;color:#fff;padding:9px 14px;
+    font-size:16px;max-width:86vw;text-align:center;border-radius:2px;opacity:0;transition:opacity .2s}
+  #say.on{opacity:1}
+
+  .fx{position:fixed;z-index:25;pointer-events:none;font-size:22px;animation:up 1s ease-out forwards;font-family:'Galmuri11 Bold','Galmuri11'}
+  @keyframes up{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),-90px) scale(1.25)}}
+
+  .btn{position:fixed;z-index:40;bottom:16px;background:#fffaf0;border:3px solid #2b2026;box-shadow:3px 3px 0 #2b2026;
+    padding:9px 12px;font:inherit;font-size:14px;color:#2b2026;text-decoration:none;cursor:pointer}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #2b2026}
+  #share{right:14px}
+  #promo{left:14px;font-size:12px;max-width:44vw;line-height:1.35}
+
+  #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(243,228,203,.55);
+    backdrop-filter:blur(2px);cursor:auto}
+  #intro .card{background:#fffaf0;border:4px solid #2b2026;box-shadow:6px 6px 0 #2b2026;padding:22px 22px 18px;text-align:center;max-width:320px;margin:16px}
+  #intro h1{font-size:21px;margin:0 0 8px;font-family:'Galmuri11 Bold','Galmuri11'}
+  #intro p{margin:6px 0;font-size:13px;line-height:1.6}
+  #intro button{margin-top:12px;font:inherit;font-size:17px;padding:10px 18px;background:#ffb547;border:3px solid #2b2026;
+    box-shadow:3px 3px 0 #2b2026;cursor:pointer}
+  #intro small{display:block;margin-top:10px;font-size:11px;opacity:.6}
+  @media (max-width:520px){#hud{font-size:13px;padding:6px 10px}#say{font-size:14px;bottom:78px}.btn{font-size:12px;padding:7px 9px}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+  <img id="f_idle" class="on" src="face_idle.png" alt="정면을 보는 턱시도 고양이 얼굴">
+  <img id="f_tongue" src="face_tongue.png" alt="">
+  <img id="f_lick" src="face_lick.png" alt="">
+</div>
+
+<div id="churu">
+  <div id="paste"></div>
+  <svg viewBox="0 0 18 90" aria-hidden="true">
+    <!-- torn tip -->
+    <rect x="6" y="0" width="6" height="5" fill="#f2c79a"/>
+    <rect x="5" y="0" width="1" height="5" fill="#3a2a2a"/><rect x="12" y="0" width="1" height="5" fill="#3a2a2a"/>
+    <rect x="6" y="0" width="1" height="1" fill="#3a2a2a"/><rect x="8" y="0" width="1" height="1" fill="#3a2a2a"/><rect x="10" y="0" width="1" height="1" fill="#3a2a2a"/>
+    <!-- shoulder -->
+    <rect x="3" y="5" width="12" height="3" fill="#3a2a2a"/>
+    <!-- body -->
+    <rect x="2" y="8" width="14" height="74" fill="#3a2a2a"/>
+    <rect x="3" y="8" width="12" height="73" fill="#ffd25e"/>
+    <rect x="3" y="8" width="2" height="73" fill="#fff1b8"/>
+    <rect x="13" y="8" width="2" height="73" fill="#e9b23c"/>
+    <!-- label stripe -->
+    <rect x="3" y="24" width="12" height="20" fill="#fffaf0"/>
+    <rect x="3" y="24" width="12" height="1" fill="#e86a6a"/><rect x="3" y="43" width="12" height="1" fill="#e86a6a"/>
+    <!-- fish -->
+    <rect x="6" y="31" width="5" height="4" fill="#6fb6e8"/><rect x="5" y="32" width="1" height="2" fill="#6fb6e8"/>
+    <rect x="11" y="30" width="1" height="2" fill="#6fb6e8"/><rect x="11" y="34" width="1" height="2" fill="#6fb6e8"/><rect x="12" y="32" width="1" height="2" fill="#6fb6e8"/>
+    <rect x="7" y="32" width="1" height="1" fill="#2b2026"/>
+    <!-- hearts -->
+    <rect x="7" y="52" width="1" height="1" fill="#e86a6a"/><rect x="9" y="52" width="1" height="1" fill="#e86a6a"/><rect x="7" y="53" width="3" height="1" fill="#e86a6a"/><rect x="8" y="54" width="1" height="1" fill="#e86a6a"/>
+    <!-- crimp -->
+    <rect x="2" y="80" width="14" height="8" fill="#3a2a2a"/>
+    <rect x="3" y="81" width="12" height="6" fill="#f0bd45"/>
+    <rect x="3" y="83" width="12" height="1" fill="#c98f22"/><rect x="3" y="85" width="12" height="1" fill="#c98f22"/>
+  </svg>
+</div>
+
+<div id="hud">
+  <div>츄르 <b id="cnt">0</b>개 진상 · 할짝 <b id="lk">0</b>회</div>
+  <div id="meter"><i id="left"></i></div>
+  <div id="title">칭호: 캔따개 지망생</div>
+</div>
+<div id="say"></div>
+
+<a id="promo" class="btn" href="../" target="_blank" rel="noopener">주인님 있는 집 부럽다…<br>바탕화면에라도 모시려면 → 폴더펫</a>
+<button id="share" class="btn" type="button">자랑하기 (X)</button>
+
+<div id="intro">
+  <div class="card">
+    <h1>고양이한테 츄르 주기</h1>
+    <p>※ 고양이 없는 사람 전용 ※</p>
+    <p>츄르를 입 앞에 대고<br><b>꾹 누르고 있으면</b> 짜 드립니다<br>(폰은 입 근처를 꾹)</p>
+    <button id="go" type="button">츄르 뜯기 (찌익)</button>
+    <small>그림은 직접 만든 도트 고양이예요. 진짜 고양이 아님 (슬픔)</small>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), churu = $('churu'), say = $('say');
+  const F = {idle: $('f_idle'), tongue: $('f_tongue'), lick: $('f_lick')};
+  const MOUTH = {x: .508, y: .77};
+  const KEY = 'churu_v1';
+  let st = {cnt: 0, lk: 0, left: 100};
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const LINES = {
+    near: ['(츄르 냄새 맡으심)', '눈빛이 "빨리 짜라"임', '주인님이 기다리신다. 손 떨림', '꾹 눌러서 짜 드려야 함', '(동공 확장)'],
+    lick: ['할짝할짝할짝', '영광입니다 주인님', '제 월급은 이렇게 쓰입니다', '혀 까슬까슬하다던데 화면이라 모름 ㅠ',
+           '이 순간을 위해 출근함', '그르릉 (환청)', '오늘도 아름다우십니다', '천천히 드세요 다 드릴게요', '캔따개 인생 보람참'],
+    done: ['츄르 1개 끝. 다음 거 뜯는다 (찌익)', '다 드셨다… 바로 다음 츄르 대령', '빈 츄르 껍데기만 남음. 리필 갑니다'],
+    idle: ['츄르 어디 갔냐옹 (째려봄)', '캔따개 어디 감?', '…(무언의 압박)', '츄르 안 주면 무시당함 (원래도 당함)']
+  };
+  const TITLES = [[0, '캔따개 지망생'], [3, '수습 캔따개'], [10, '정규직 캔따개'], [30, '츄르 장인'], [100, '명예 집사 (고양이는 없음)']];
+  const titleOf = n => TITLES.filter(t => n >= t[0]).pop()[1];
+
+  function render() {
+    $('cnt').textContent = st.cnt; $('lk').textContent = st.lk;
+    $('left').style.width = st.left + '%';
+    $('title').textContent = '칭호: ' + titleOf(st.cnt);
+  }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+  let face = 'idle';
+  function show(k) { if (k === face) return; F[face].classList.remove('on'); F[k].classList.add('on'); face = k; }
+
+  let sayT = 0, lastSay = '';
+  function talk(t, ms = 1600) {
+    if (t === lastSay && say.classList.contains('on')) return;
+    lastSay = t; say.textContent = t; say.classList.add('on');
+    clearTimeout(sayT); sayT = setTimeout(() => say.classList.remove('on'), ms);
+  }
+
+  function fx(txt, x, y) {
+    const d = document.createElement('div'); d.className = 'fx'; d.textContent = txt;
+    d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+    document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
+  }
+
+  const mouth = () => { const r = stage.getBoundingClientRect(); return {x: r.left + r.width * MOUTH.x, y: r.top + r.height * MOUTH.y, w: r.width}; };
+
+  let px = innerWidth * .7, py = innerHeight * .8, down = false, started = false, near = false, lastMove = performance.now();
+  function place() {
+    churu.style.transform = `translate(${px - churu.offsetWidth / 2}px, ${py}px) rotate(-32deg)`;
+  }
+  function onMove(e) {
+    px = e.clientX; py = e.clientY; lastMove = performance.now(); place();
+  }
+  addEventListener('pointermove', onMove, {passive: true});
+  addEventListener('pointerdown', e => {
+    if (!started || e.target.closest('.btn')) return;
+    onMove(e); down = true; churu.classList.add('sq');
+  });
+  const up = () => { down = false; churu.classList.remove('sq'); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('blur', up);
+  document.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
+  document.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('pointerenter', () => churu.style.opacity = .25);
+    b.addEventListener('pointerleave', () => churu.style.opacity = 1);
+  });
+
+  let phase = 0, acc = 0, prev = performance.now(), idleSaid = 0;
+  function loop(now) {
+    const dt = now - prev; prev = now;
+    if (started) {
+      const m = mouth(), dist = Math.hypot(px - m.x, py - m.y);
+      near = dist < m.w * .2;
+      if (near && down) {
+        acc += dt;
+        if (acc > 170) {
+          acc = 0; phase ^= 1;
+          show(phase ? 'lick' : 'tongue');
+          if (phase) {
+            st.lk++; st.left -= 5;
+            stage.style.setProperty('--z', 1.045);
+            setTimeout(() => stage.style.setProperty('--z', 1), 120);
+            if (Math.random() < .55) fx(pick(['할짝', '쩝', '냠', '♥', '♥']), m.x + (Math.random() * 60 - 30), m.y - m.w * .05);
+            if (st.lk % 6 === 1) talk(pick(LINES.lick));
+            if (st.left <= 0) {
+              st.cnt++; st.left = 100;
+              stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
+              for (let i = 0; i < 6; i++) setTimeout(() => fx('♥', m.x + (Math.random() * 200 - 100), m.y - m.w * .25 + Math.random() * 40), i * 60);
+              talk(`츄르 ${st.cnt}개째 진상 완료! ` + pick(LINES.done).replace(/^츄르 1개 끝\. /, ''), 2200);
+              if (TITLES.some(t => t[0] === st.cnt && t[0] > 0)) setTimeout(() => talk(`승진! 칭호: ${titleOf(st.cnt)}`, 2400), 2300);
+            }
+            render(); save();
+          }
+        }
+      } else if (near) {
+        acc = 0; show('tongue');
+        if (now - lastMove < 300 && Math.random() < .01) talk(pick(LINES.near));
+      } else {
+        acc = 0; show('idle');
+        if (now - lastMove > 5000 && now - idleSaid > 6000) { idleSaid = now; talk(pick(LINES.idle), 2000); }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  $('go').addEventListener('click', e => {
+    e.stopPropagation();
+    $('intro').remove(); started = true;
+    talk('츄르를 입 앞에 대고 꾹 누르세요', 2200);
+  });
+  $('share').addEventListener('click', () => {
+    const t = `고양이 없어서 화면 속 고양이한테 츄르 ${st.cnt}개 바침🐾\n(칭호: ${titleOf(st.cnt)})\n`;
+    open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent('https://tpcmsk0806-cpu.github.io/folderpet/churu/'), '_blank', 'noopener');
+  });
+
+  place(); render(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
