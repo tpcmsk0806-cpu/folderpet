@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>사이버 캔따개 도전기 · 나만 고양이 없어</title>
+<meta name="description" content="고양이 없는 사람도 오늘부터 캔따개. 도트 주인님을 모시고 쓰다듬고 밥 진상하고 재워 드리기 (무료)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사이버 캔따개 도전기 · 나만 고양이 없어">
+<meta property="og:description" content="고양이 없는 사람도 오늘부터 캔따개. 도트 주인님 모시기 (무료)">
+<meta property="og:url" content="https://tpcmsk0806-cpu.github.io/folderpet/jipsa/">
+<meta property="og:image" content="https://tpcmsk0806-cpu.github.io/folderpet/jipsa/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:'Galmuri11','Galmuri9',sans-serif;color:#5b3a22;user-select:none;-webkit-user-select:none}
+body{background:#fff4d6}
+#room{position:fixed;inset:0;background-color:#fff4d6;background-image:linear-gradient(45deg,#fbebc4 25%,transparent 25%,transparent 75%,#fbebc4 75%),linear-gradient(45deg,#fbebc4 25%,transparent 25%,transparent 75%,#fbebc4 75%);background-size:64px 64px;background-position:0 0,32px 32px;transition:filter .8s}
+#room.night{filter:brightness(.45) saturate(.7)}
+/* top bar */
+#bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 14px;background:rgba(255,250,236,.92);border-bottom:3px solid #e9cf9c;flex-wrap:wrap}
+#title{font-family:'Galmuri11Bold','Galmuri11',sans-serif;font-size:15px;white-space:nowrap}
+#title b{color:#e2725b}
+.stat{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
+.gauge{width:70px;height:10px;border:2px solid #5b3a22;background:#fff;position:relative}
+.gauge i{position:absolute;left:0;top:0;bottom:0;background:#f29b8b;transition:width .4s}
+.gauge.f i{background:#f2c14e}.gauge.b i{background:#9ccf8f}
+#counts{font-size:12px;margin-left:auto;white-space:nowrap}
+/* desktop icons */
+.icon{position:absolute;z-index:5;width:104px;text-align:center;font-size:12px;cursor:pointer}
+.icon .pic{font-size:40px;line-height:52px;filter:drop-shadow(2px 2px 0 rgba(91,58,34,.25))}
+.icon span{display:inline-block;padding:1px 5px;background:rgba(255,255,255,.7)}
+#bowl{left:24px;top:96px}#bed{left:24px;top:196px}#cert{left:24px;top:296px}
+/* dock */
+#dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;gap:8px;padding:8px;background:rgba(255,250,236,.95);border:3px solid #5b3a22;box-shadow:4px 4px 0 rgba(91,58,34,.3)}
+#dock button{font:inherit;font-size:13px;padding:8px 12px;border:2px solid #5b3a22;background:#fff;color:#5b3a22;cursor:pointer;white-space:nowrap}
+#dock button:active,#dock button.on{background:#f29b8b;color:#fff}
+/* pet */
+#pet{position:absolute;z-index:10;background-repeat:no-repeat;image-rendering:pixelated;cursor:grab;touch-action:none}
+#pet.drag{cursor:grabbing}
+#bubble{position:absolute;z-index:15;padding:6px 10px;background:#fff;border:2px solid #5b3a22;font-size:13px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;transform:translate(-50%,-100%)}
+#bubble.show{opacity:1}
+#bubble:after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-5px;border:5px solid transparent;border-top-color:#5b3a22}
+.fx{position:absolute;z-index:16;pointer-events:none;font-size:20px;animation:up 1.1s ease-out forwards}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+#laser{position:fixed;z-index:12;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 10px 4px rgba(255,40,40,.6);pointer-events:none;display:none}
+#food{position:absolute;z-index:6;font-size:22px;left:54px;top:112px;display:none}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(91,58,34,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.ov[hidden]{display:none}
+.box{background:#fffaf0;border:3px solid #5b3a22;box-shadow:6px 6px 0 rgba(91,58,34,.35);padding:22px;max-width:560px;width:100%;text-align:center}
+.box h1{font-family:'Galmuri11Bold','Galmuri11',sans-serif;font-size:22px;margin-bottom:6px}
+.box p{font-size:13px;line-height:1.7}
+.cards{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.card{flex:1;max-width:150px;border:2px solid #e2c99a;background:#fff;padding:8px 4px;cursor:pointer}
+.card.sel{border-color:#e2725b;background:#fff0e8;box-shadow:3px 3px 0 #e2725b}
+.card .sp{height:96px;margin:0 auto;background-repeat:no-repeat;image-rendering:pixelated}
+.card div{font-size:12px;margin-top:4px}
+.box input{font:inherit;font-size:15px;padding:8px;border:2px solid #5b3a22;width:200px;text-align:center}
+.box .go{font:inherit;font-size:15px;margin-top:14px;padding:10px 22px;border:3px solid #5b3a22;background:#f29b8b;color:#fff;cursor:pointer;box-shadow:3px 3px 0 #5b3a22}
+.box .sub{font:inherit;font-size:13px;margin:8px 4px 0;padding:8px 14px;border:2px solid #5b3a22;background:#fff;color:#5b3a22;cursor:pointer}
+#certimg{width:100%;max-width:360px;border:2px solid #5b3a22;margin:10px auto;display:block}
+#promo{position:fixed;right:12px;bottom:76px;z-index:19;font-size:11px;background:rgba(255,255,255,.85);border:2px solid #e2c99a;padding:6px 9px;color:#5b3a22;text-decoration:none;line-height:1.5;max-width:220px}
+#promo b{color:#e2725b}
+@media (max-width:640px){
+ .gauge{width:44px}#counts{display:none}#title{font-size:13px}
+ #dock button{padding:7px 8px;font-size:12px}
+ .icon{width:64px}.icon .pic{font-size:30px;line-height:40px}
+ #bowl{top:110px}#bed{top:190px}#cert{top:270px}
+ #promo{bottom:70px;right:8px;max-width:170px}
+}
+</style>
+</head>
+<body>
+<div id="room"></div>
+<div id="bar">
+ <div id="title">캔따개 수습 <b id="day">1</b>일차 · <span id="pname"></span> 님</div>
+ <div class="stat">배부름<div class="gauge f"><i id="gf"></i></div></div>
+ <div class="stat">기분<div class="gauge"><i id="gm"></i></div></div>
+ <div class="stat">인정도<div class="gauge b"><i id="gb"></i></div></div>
+ <div id="counts">쓰다듬 허락 <b id="cp">0</b> · 진상 <b id="cf">0</b></div>
+</div>
+<div class="icon" id="bowl"><div class="pic">🥣</div><span>진상용 밥그릇</span></div>
+<div class="icon" id="bed"><div class="pic">🛏️</div><span>주인님 침소</span></div>
+<div class="icon" id="cert"><div class="pic">🪪</div><span>캔따개 자격증</span></div>
+<div id="food">🍚</div>
+<div id="pet"></div>
+<div id="bubble"></div>
+<div id="laser"></div>
+<div id="dock">
+ <button id="bFeed">🍚 밥 진상</button>
+ <button id="bLaser">🔴 레이저 봉사</button>
+ <button id="bSleep">🌙 침소 대령</button>
+ <button id="bCert">🪪 자격증</button>
+</div>
+<a id="promo" href="../" target="_blank" rel="noopener">주인님 있는 사람들 부럽다… 그 주인님을 <b>컴퓨터 바탕화면</b>에도 모시고 싶다면 → 폴더펫</a>
+
+<div class="ov" id="adopt">
+ <div class="box">
+  <h1>나만 고양이 없어</h1>
+  <p>고양이 있는 사람 진짜 부럽다…<br>그래서 오늘부터 사이버 캔따개가 되기로 함.<br>모실 주인님을 고르고 존함을 지어 드리세요.</p>
+  <div class="cards" id="cards"></div>
+  <input id="nm" maxlength="8" placeholder="주인님 존함 (예: 모찌)">
+  <br><button class="go" id="goAdopt">캔따개로 임명받기 🐾</button>
+  <p style="margin-top:12px;font-size:11px;opacity:.7">쓰다듬기(허락 시): 클릭 · 감히 들어 올리기: 끌기</p>
+ </div>
+</div>
+<div class="ov" id="certov" hidden>
+ <div class="box">
+  <h1>캔따개 자격증</h1>
+  <img id="certimg" alt="캔따개 자격증">
+  <button class="sub" id="cDown">이미지 저장</button>
+  <button class="sub" id="cShare">X에 자랑하기</button>
+  <button class="sub" id="cCopy">링크 복사</button>
+  <br><button class="go" id="cClose">계속 모시기</button>
+ </div>
+</div>
+
+<script>
+(async()=>{
+const META=await (await fetch('s/meta.min.json')).json();
+const PETS={
+ tux:{label:'턱시도 냥이',key:'horong',kind:'cat'},
+ siam:{label:'샴 냥이',key:'leo',kind:'cat'},
+ poodle:{label:'푸들 댕이',key:'river',kind:'dog'}
+};
+const LINES={
+ cat:{pet:['…3초 허락한다','거기 말고 턱 밑이다','골골골골… (영광인 줄 알아라)','손 따뜻하군. 합격','오늘 츄르 몇 개 준비했나'],
+  ignore:['(무시)','지금 아니다','감히?','(꼬리로 한 번 침)'],
+  idle:['캔따개, 일하는 척 그만하고 나를 봐라','모니터가 따뜻하군. 내 자리다','키보드는 원래 내 침대다','창문 열어라. 새 구경할 거다','오늘 나 예쁘지? 대답해라'],
+  feed:['…먹어 준다','사료 말고 츄르는?','1분 늦었다. 기억해 두겠다','오늘은 봐준다'],
+  hungry:['밥그릇 바닥이 보인다, 캔따개','배고파서 키보드 밟기 직전'],
+  drag:['내려놔라 당장','감히 나를?','액체 모드 발동','길어지는 중… 기분 나쁨'],
+  drop:['…다시는 하지 마라','털 정리해야겠다. 너 때문에'],
+  wake:['…5분만','누가 깨웠냐'],laser:['저 빨간 거 뭐냐!!','오늘은 꼭 잡는다','캔따개, 더 빨리 움직여라']},
+ dog:{pet:['더 더 더!!','배도 만져 줘!!','꼬리 프로펠러 가동','집사 최고야!!','행복해서 기절할 듯'],
+  ignore:['(이미 배 까고 누움)'],
+  idle:['산책 가자 산책!!','공 던져 줘!','뭐 해? 뭐 해? 나랑 놀자','간식 냄새 난다','나 착하지? 착하다고 해 줘'],
+  feed:['와앙 맛있다!!','한 그릇 더?','이 집 밥 맛집이네'],
+  hungry:['간식… 간식…','밥그릇 핥는 중'],
+  drag:['붕붕 날아간다!!','높다 높아!','비행기 놀이!!'],
+  drop:['한 번 더!!','재밌다!!'],
+  wake:['산책 시간이야?','벌써 아침?'],laser:['저거 뭐야 저거!!','잡았다! (못 잡음)']}
+};
+const $=id=>document.getElementById(id);
+const SKEY='cyberjipsa_v1';
+let S=JSON.parse(localStorage.getItem(SKEY)||'null');
+const save=()=>localStorage.setItem(SKEY,JSON.stringify(S));
+const pick=a=>a[Math.random()*a.length|0];
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+
+/* ---------- adoption ---------- */
+let chosen='tux';
+function spriteStyle(el,key,anim,scale,frame=0){
+ const m=META[key+'_'+anim];
+ el.style.width=m.w*scale+'px';el.style.height=m.h*scale+'px';
+ el.style.backgroundImage=`url(s/${key}_${anim}.png)`;
+ el.style.backgroundSize=`${m.w*m.n*scale}px ${m.h*scale}px`;
+ el.style.backgroundPosition=`${-frame*m.w*scale}px 0`;
+}
+function buildCards(){
+ const box=$('cards');box.innerHTML='';
+ Object.entries(PETS).forEach(([id,p])=>{
+  const c=document.createElement('div');c.className='card'+(id===chosen?' sel':'');
+  const sp=document.createElement('div');sp.className='sp';
+  const sc=96/META[p.key+'_sit'].h;spriteStyle(sp,p.key,'sit',sc);
+  let f=0;setInterval(()=>{f=(f+1)%META[p.key+'_sit'].n;sp.style.backgroundPosition=`${-f*META[p.key+'_sit'].w*sc}px 0`},500);
+  c.append(sp);const t=document.createElement('div');t.textContent=p.label;c.append(t);
+  c.onclick=()=>{chosen=id;buildCards()};box.append(c);
+ });
+}
+if(!S){buildCards();$('adopt').hidden=false}else{$('adopt').hidden=true;start()}
+$('goAdopt').onclick=()=>{
+ const name=($('nm').value.trim()||pick(['모찌','콩떡','두부','호떡','감자','보리'])).slice(0,8);
+ S={type:chosen,name,born:today(),pets:0,feeds:0,full:70,mood:70,bond:10,last:Date.now()};save();
+ $('adopt').hidden=true;start(true);
+};
+
+/* ---------- main ---------- */
+function start(fresh){
+ const P=PETS[S.type],K=P.key,L=LINES[P.kind];
+ // offline decay
+ const away=(Date.now()-(S.last||Date.now()))/60000;
+ S.full=Math.max(5,S.full-Math.min(60,away*0.5));S.mood=Math.max(10,S.mood-Math.min(50,away*0.3));
+ const pet=$('pet'),bub=$('bubble');
+ const SCALE=()=>innerWidth<640?0.55:0.85;
+ let sc=SCALE();
+ let x=innerWidth/2,y=innerHeight*0.62,flip=false;
+ let anim=null,frame=0,timer=null,mode='idle',busy=false,target=null,moveRAF=null;
+ let laserOn=false,lx=0,ly=0,sleeping=false,dragging=false,downAt=null;
+ const has=a=>!!META[K+'_'+a];
+
+ function render(){
+  const m=META[K+'_'+anim];
+  pet.style.width=m.w*sc+'px';pet.style.height=m.h*sc+'px';
+  pet.style.backgroundImage=`url(s/${K}_${anim}.png)`;
+  pet.style.backgroundSize=`${m.w*m.n*sc}px ${m.h*sc}px`;
+  pet.style.backgroundPosition=`${-frame*m.w*sc}px 0`;
+  if(anim==='dangle'){pet.style.left=(x-m.w*sc/2)+'px';pet.style.top=(y-14*sc)+'px'}
+  else{pet.style.left=(x-m.w*sc/2)+'px';pet.style.top=(y-m.h*sc)+'px'}
+  pet.style.transform=flip?'scaleX(-1)':'none';
+  placeBubble();
+ }
+ function play(a,{loop=false,onEnd}={}){
+  clearTimeout(timer);anim=a;frame=0;render();
+  const m=META[K+'_'+a];
+  const step=()=>{timer=setTimeout(()=>{
+   frame++;
+   if(frame>=m.n){if(loop)frame=0;else{frame=m.n-1;render();onEnd&&onEnd();return}}
+   render();step();
+  },m.d[frame]||200)};
+  step();
+ }
+ function say(t,ms=2200){
+  bub.textContent=t;bub.classList.add('show');placeBubble();
+  clearTimeout(say.t);say.t=setTimeout(()=>bub.classList.remove('show'),ms);
+ }
+ function placeBubble(){
+  const r=pet.getBoundingClientRect();
+  bub.style.left=(r.left+r.width/2)+'px';bub.style.top=(r.top+ (anim==='dangle'?0:r.height*0.25) -6)+'px';
+ }
+ function fx(ch,n=3){
+  const r=pet.getBoundingClientRect();
+  for(let i=0;i<n;i++){const e=document.createElement('div');e.className='fx';e.textContent=ch;
+   e.style.left=(r.left+r.width*(0.3+Math.random()*0.4))+'px';e.style.top=(r.top+r.height*0.2+Math.random()*20)+'px';
+   e.style.animationDelay=(i*0.15)+'s';document.body.append(e);setTimeout(()=>e.remove(),1600)}
+ }
+ const clampX=v=>Math.max(60,Math.min(innerWidth-60,v));
+ const clampY=v=>Math.max(150,Math.min(innerHeight-90,v));
+
+ function walkTo(tx,ty,speed,onArrive){
+  cancelAnimationFrame(moveRAF);tx=clampX(tx);ty=clampY(ty);
+  flip=tx<x;if(anim!=='walk')play('walk',{loop:true});
+  let last=performance.now();
+  const go=now=>{
+   const dt=Math.min(50,now-last);last=now;
+   const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy);
+   const v=speed*dt/1000;
+   if(d<=v){x=tx;y=ty;render();onArrive&&onArrive();return}
+   x+=dx/d*v;y+=dy/d*v;if(Math.abs(dx)>4)flip=dx<0;render();
+   moveRAF=requestAnimationFrame(go);
+  };
+  moveRAF=requestAnimationFrame(go);
+ }
+ function stopAll(){cancelAnimationFrame(moveRAF);clearTimeout(idleT)}
+
+ /* idle brain */
+ let idleT=null;
+ function idle(){
+  if(sleeping||dragging||laserOn||busy)return;
+  clearTimeout(idleT);
+  const r=Math.random();
+  if(S.full<25&&Math.random()<0.5){say(pick(L.hungry));}
+  if(r<0.38){walkTo(60+Math.random()*(innerWidth-120),150+Math.random()*(innerHeight-260),70,()=>{play('sit',{loop:true});idleT=setTimeout(idle,2500+Math.random()*3000)})}
+  else{
+   const opts=['sit','groom','stretch','doze','down'].concat(P.kind==='dog'?['paw','belly']:[]).filter(has);
+   const a=pick(opts);
+   if(a==='doze'){play('doze',{onEnd:()=>{play('sleep',{loop:true});idleT=setTimeout(()=>{play('stretch',{onEnd:idle})},5000+Math.random()*4000)}})}
+   else if(a==='sit'){play('sit',{loop:true});idleT=setTimeout(idle,3000+Math.random()*3000)}
+   else play(a,{onEnd:()=>{idleT=setTimeout(idle,800+Math.random()*1500)}});
+   if(Math.random()<0.28)setTimeout(()=>say(pick(L.idle)),600);
+  }
+ }
+
+ /* stats */
+ function ui(){
+  S.full=Math.max(0,Math.min(100,S.full));S.mood=Math.max(0,Math.min(100,S.mood));S.bond=Math.max(0,Math.min(100,S.bond));
+  $('gf').style.width=S.full+'%';$('gm').style.width=S.mood+'%';$('gb').style.width=S.bond+'%';
+  $('cp').textContent=S.pets;$('cf').textContent=S.feeds;
+  $('day').textContent=Math.floor((today()-S.born)/864e5)+1;$('pname').textContent=S.name;
+  S.last=Date.now();save();
+ }
+ setInterval(()=>{S.full-=1;S.mood-=0.6;ui()},20000);
+
+ /* petting & drag */
+ pet.addEventListener('pointerdown',e=>{
+  e.preventDefault();pet.setPointerCapture(e.pointerId);downAt={x:e.clientX,y:e.clientY,t:Date.now()};
+ });
+ pet.addEventListener('pointermove',e=>{
+  if(!downAt)return;
+  if(!dragging&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>8&&has('dangle')){
+   dragging=true;stopAll();sleeping=false;$('room').classList.remove('night');pet.classList.add('drag');
+   play('dangle',{loop:true});say(pick(L.drag),3000);
+  }
+  if(dragging){x=e.clientX;y=e.clientY;render()}
+ });
+ pet.addEventListener('pointerup',e=>{
+  if(!downAt)return;const wasDrag=dragging;downAt=null;
+  if(wasDrag){dragging=false;pet.classList.remove('drag');
+   const m=META[K+'_sit'];y=clampY(y+m.h*sc*0.9);x=clampX(x);play('sit',{loop:true});say(pick(L.drop));S.mood-=2;ui();
+   idleT=setTimeout(idle,2500);return}
+  petIt();
+ });
+ function petIt(){
+  stopAll();busy=true;
+  if(sleeping){sleeping=false;$('room').classList.remove('night');$('bSleep').classList.remove('on');say(pick(L.wake));play('stretch',{onEnd:()=>{busy=false;idle()}});return}
+  if(P.kind==='cat'&&Math.random()<0.18&&S.bond<80){
+   say(pick(L.ignore));play('groom',{onEnd:()=>{busy=false;idle()}});return;
+  }
+  S.pets++;S.mood+=6;S.bond+=2;ui();
+  const a=(P.kind==='dog'&&Math.random()<0.45&&has('belly'))?'belly':'touch';
+  if(a==='belly')fx('💛',4);else fx('💗',3);
+  say(pick(L.pet));
+  play(a,{onEnd:()=>{busy=false;idleT=setTimeout(idle,1200)}});
+  milestone();
+ }
+ function milestone(){
+  const ms={1:'첫 쓰다듬 허락받음! 영광입니다 🐾',10:'쓰다듬 10회… 캔따개로 조금 인정받음',30:'쓰다듬 30회! 주인님이 눈을 천천히 깜빡이심',100:'쓰다듬 100회! 정식 캔따개 승격'};
+  if(ms[S.pets])setTimeout(()=>say(ms[S.pets],3200),1800);
+ }
+
+ /* feed */
+ function feed(){
+  if(dragging)return;stopAll();busy=true;sleeping=false;$('room').classList.remove('night');$('bSleep').classList.remove('on');
+  $('food').style.display='block';
+  const b=$('bowl').getBoundingClientRect();
+  walkTo(b.right+50,b.bottom+20,140,()=>{
+   flip=true;play('sit',{loop:true});say(pick(L.feed),2600);fx('✨',3);
+   setTimeout(()=>{$('food').style.display='none';S.full+=35;S.mood+=4;S.bond+=1;S.feeds++;ui();busy=false;idle()},2800);
+  });
+ }
+ $('bFeed').onclick=feed;$('bowl').onclick=feed;
+
+ /* laser */
+ const laser=$('laser');
+ function setLaser(on){
+  laserOn=on;$('bLaser').classList.toggle('on',on);laser.style.display=on?'block':'none';
+  if(on){stopAll();busy=false;sleeping=false;$('room').classList.remove('night');$('bSleep').classList.remove('on');lx=innerWidth/2;ly=innerHeight/2;laser.style.left=lx+'px';laser.style.top=ly+'px';say(pick(L.laser));chase()}
+  else{cancelAnimationFrame(moveRAF);play('sit',{loop:true});idleT=setTimeout(idle,2000)}
+ }
+ let chaseCount=0;
+ function chase(){
+  if(!laserOn)return;
+  walkTo(lx,ly+20,230,()=>{
+   chaseCount++;S.mood+=3;S.bond+=0.5;ui();
+   if(chaseCount%4===0)say(pick(L.laser));
+   play('sit',{loop:true});setTimeout(()=>{if(laserOn)chase()},350);
+  });
+ }
+ $('bLaser').onclick=()=>setLaser(!laserOn);
+ addEventListener('pointermove',e=>{if(laserOn&&!dragging&&e.target!==pet){lx=e.clientX;ly=e.clientY;laser.style.left=lx+'px';laser.style.top=ly+'px'}});
+ $('room').addEventListener('pointerdown',e=>{if(laserOn){lx=e.clientX;ly=e.clientY;laser.style.left=lx+'px';laser.style.top=ly+'px';chase()}});
+
+ /* sleep */
+ function sleepNow(){
+  if(sleeping){sleeping=false;$('room').classList.remove('night');$('bSleep').classList.remove('on');say(pick(L.wake));play('stretch',{onEnd:idle});return}
+  if(laserOn)setLaser(false);stopAll();busy=false;
+  const b=$('bed').getBoundingClientRect();
+  walkTo(b.right+60,b.bottom+10,120,()=>{
+   sleeping=true;$('room').classList.add('night');$('bSleep').classList.add('on');
+   play('doze',{onEnd:()=>{if(sleeping){play('sleep',{loop:true});S.mood+=8;ui();zz()}}});
+  });
+ }
+ function zz(){if(!sleeping)return;fx('💤',1);setTimeout(zz,1800)}
+ $('bSleep').onclick=sleepNow;$('bed').onclick=sleepNow;
+
+ /* certificate */
+ async function makeCert(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1080;const g=c.getContext('2d');
+  g.fillStyle='#fff4d6';g.fillRect(0,0,1080,1080);g.fillStyle='#fbebc4';
+  for(let yy=0;yy<1080;yy+=60)for(let xx=0;xx<1080;xx+=60)if(((xx+yy)/60)%2)g.fillRect(xx,yy,60,60);
+  g.fillStyle='#fffaf0';g.fillRect(90,90,900,900);g.lineWidth=10;g.strokeStyle='#5b3a22';g.strokeRect(90,90,900,900);
+  g.strokeStyle='#e2725b';g.lineWidth=4;g.strokeRect(112,112,856,856);
+  await document.fonts.ready;
+  const F=s=>`${s}px Galmuri11Bold, Galmuri11, sans-serif`;
+  g.fillStyle='#5b3a22';g.textAlign='center';
+  g.font=F(64);g.fillText('캔따개 자격증',540,215);
+  g.font=F(30);g.fillStyle='#a0714b';g.fillText('CYBER CAN OPENER LICENSE',540,262);
+  const img=new Image();img.src=`s/${K}_sit.png`;await img.decode();
+  const m=META[K+'_sit'];const s=340/m.h;g.imageSmoothingEnabled=false;
+  g.drawImage(img,0,0,m.w,m.h,540-m.w*s/2,290,m.w*s,m.h*s);
+  const day=Math.floor((today()-S.born)/864e5)+1;
+  g.fillStyle='#5b3a22';g.font=F(48);g.fillText(`${S.name} 님 전속 캔따개`,540,700);
+  g.font=F(34);
+  g.fillText(`수습 ${day}일차 · 쓰다듬 허락 ${S.pets}번 · 밥 진상 ${S.feeds}번`,540,770);
+  g.fillText(`주인님 인정도 ${Math.round(S.bond)}%`,540,822);
+  g.font=F(28);g.fillStyle='#e2725b';g.fillText('위 사람은 고양이가 없으나 캔따개로서 충성을 맹세함',540,895);
+  g.font=F(22);g.fillStyle='#a0714b';g.fillText('tpcmsk0806-cpu.github.io/folderpet/jipsa',540,945);
+  return c.toDataURL('image/png');
+ }
+ const URL_='https://tpcmsk0806-cpu.github.io/folderpet/jipsa/';
+ async function openCert(){$('certimg').src=await makeCert();$('certov').hidden=false}
+ $('bCert').onclick=openCert;$('cert').onclick=openCert;
+ $('cClose').onclick=()=>$('certov').hidden=true;
+ $('cDown').onclick=()=>{const a=document.createElement('a');a.href=$('certimg').src;a.download='캔따개_자격증.png';a.click()};
+ $('cShare').onclick=()=>{const day=Math.floor((today()-S.born)/864e5)+1;
+  const t=`나만 고양이 없어서 사이버 캔따개 됨🐾\n${S.name} 님 모신 지 ${day}일차, 쓰다듬 허락 ${S.pets}번 받음\n`;
+  open('https://x.com/intent/post?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(URL_),'_blank')};
+ $('cCopy').onclick=async()=>{try{await navigator.clipboard.writeText(URL_);$('cCopy').textContent='복사됨!'}catch(e){prompt('링크',URL_)}};
+
+ addEventListener('resize',()=>{sc=SCALE();x=clampX(x);y=clampY(y);render()});
+ ui();play('sit',{loop:true});
+ setTimeout(()=>say(fresh?`${S.name}이다. 앞으로 잘 모셔라`:`늦었다 캔따개`,2600),500);
+ idleT=setTimeout(idle,3500);
+}
+})();
+</script>
+</body>
+</html>
