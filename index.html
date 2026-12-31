@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리 아이 폴더펫 · 바탕화면을 돌아다니는 도트 반려동물</title>
-<meta name="description" content="우리 아이 사진 한 장으로 컴퓨터 바탕화면을 돌아다니는 도트 반려동물을 만들어 드려요. 마우스를 따라오고, 창 위에 올라가고, 폴더에 쏙 들어가 꼬리가 살랑. 윈도우·맥. 12/25까지 최대 51% 할인.">
+<meta name="description" content="우리 아이 사진 한 장으로 컴퓨터 바탕화면을 돌아다니는 도트 반려동물을 만들어 드려요. 마우스를 따라오고, 창 위에 올라가고, 폴더에 쏙 들어가 꼬리가 살랑. 윈도우·맥. 신년 할인 최대 51%.">
 <meta name="keywords" content="폴더펫,도트펫,데스크톱 펫,바탕화면 고양이,바탕화면 강아지,반려동물 굿즈,반려동물 선물,픽셀아트,도트 프사,고양이 선물,강아지 선물">
 <link rel="canonical" href="https://tpcmsk0806-cpu.github.io/folderpet/">
 <link rel="icon" href="icon.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="폴더펫">
 <meta property="og:title" content="우리 아이 폴더펫 · 바탕화면을 돌아다니는 도트 반려동물">
-<meta property="og:description" content="우리 아이 사진 한 장으로 컴퓨터 바탕화면을 돌아다니는 도트 반려동물을 만들어 드려요. 마우스를 따라오고, 창 위에 올라가고, 폴더에 쏙 들어가 꼬리가 살랑. 윈도우·맥. 12/25까지 최대 51% 할인.">
+<meta property="og:description" content="우리 아이 사진 한 장으로 컴퓨터 바탕화면을 돌아다니는 도트 반려동물을 만들어 드려요. 마우스를 따라오고, 창 위에 올라가고, 폴더에 쏙 들어가 꼬리가 살랑. 윈도우·맥. 신년 할인 최대 51%.">
 <meta property="og:url" content="https://tpcmsk0806-cpu.github.io/folderpet/">
 <meta property="og:image" content="https://tpcmsk0806-cpu.github.io/folderpet/og.jpg">
 <meta property="og:locale" content="ko_KR">
@@ -174,11 +174,22 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 16px 34px
 .dock .order{width:100%}
 @media(max-width:760px){.dock{display:block}}
 @media(min-width:761px){body{padding-bottom:0}}
+.where{text-align:center;margin:12px 0 20px;font-size:15px;line-height:1.6}
+.where b{font-weight:700}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.bac{background:var(--white);padding:14px 14px 12px;text-align:center;font-weight:700}
+.bap{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:6px;align-items:center;margin-bottom:8px}
+.bap .ph,.bap .dot{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;background:#faf4ea}
+.bap .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.bap .dot img{position:absolute;height:auto;max-width:none}
+.bap .ar{color:var(--red);font-size:20px;line-height:1}
+@media(max-width:760px){.ba{grid-template-columns:minmax(0,1fr);gap:16px;max-width:420px;margin:0 auto}}
+.pk{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}.pk .pn{flex:1 0 100%;display:flex;justify-content:space-between;align-items:baseline}
 </style>
 </head>
 <body>
 
-<a class="ribbon" href="#price"><span class="rx">크리스마스 할인 · </span>12/25까지 <b>최대 51% 할인</b> · 19,000원부터</a>
+<a class="ribbon" href="#price">신년 할인 <b>최대 51%</b> · 19,000원부터</a>
 <nav><div class="wrap">
  <div class="logo"><svg width="24" height="22" viewBox="0 0 11 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#d8363f" d="M1 0h3v1h1v1h1V1h1V0h3v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1V4H0V1h1z"/></svg>폴더펫</div>
  <a class="order" href="https://pf.kakao.com/_lPBDX/chat" target="_blank" rel="noopener">주문하기</a>
@@ -186,6 +197,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 16px 34px
 
 <header class="wrap hero">
  <h1>우리 아이가 <em>내 화면</em>에<br>놀러 와요</h1>
+ <p class="where"><b>윈도우 · 맥 컴퓨터</b>에서 지내요<br>주문은 폰으로, 파일은 컴퓨터에서 열면 끝!</p>
  <div class="screen hd" role="img" aria-label="컴퓨터 바탕화면 위에서 도트 고양이 두 마리와 강아지 한 마리가 지내는 예시">
   <div class="sbar"><span class="bat"></span><span id="date">Fri, December 18</span></div>
   <div class="wall">
@@ -209,9 +221,18 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 16px 34px
  </div>
  <div class="cta">
   <a class="order" href="https://pf.kakao.com/_lPBDX/chat" target="_blank" rel="noopener">우리 아이 주문하기</a>
-  <span class="sale"><b>최대 51%</b>12/25까지<br>할인</span>
+  <span class="sale"><b>최대 51%</b>신년 할인</span>
  </div>
 </header>
+
+<section style="padding-bottom:0"><div class="wrap">
+ <h2>이 사진이 이렇게 돼요</h2>
+ <div class="ba">
+  <div class="bac hd"><div class="bap"><div class="ph"><img loading="lazy" src="g/photo_leo.jpg" alt="장모샴 실제 사진"></div><span class="ar" aria-hidden="true">→</span><div class="dot"><img class="px" loading="lazy" src="g/real_leo_sit.gif" alt="장모샴 도트 사실형" style="width:175.3%;left:-23.0%;top:-5.0%"></div></div>장모샴</div>
+  <div class="bac hd2"><div class="bap"><div class="ph"><img loading="lazy" src="g/photo_river.jpg" alt="푸들 실제 사진"></div><span class="ar" aria-hidden="true">→</span><div class="dot"><img class="px" loading="lazy" src="g/real_river_sit.gif" alt="푸들 도트 사실형" style="width:116.6%;left:-1.1%;top:-12.2%"></div></div>푸들</div>
+  <div class="bac hd"><div class="bap"><div class="ph"><img loading="lazy" src="g/photo_horong.jpg" alt="턱시도 고양이 실제 사진"></div><span class="ar" aria-hidden="true">→</span><div class="dot"><img class="px" loading="lazy" src="g/real_horong_sit.gif" alt="턱시도 고양이 도트 사실형" style="width:110.6%;left:3.3%;top:-11.6%"></div></div>턱시도 고양이</div>
+ </div>
+</div></section>
 
 <section style="padding-bottom:0"><div class="wrap">
  <h2>화면 어디든 자유롭게 돌아다녀요</h2>
@@ -244,8 +265,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 16px 34px
   <div class="tx"><h3>먼저 가볍게, 도트 프사</h3><p>도트 그림 1장 + 컴퓨터·폰 배경화면 · 하루 완성<br>나중에 움직이는 폴더펫을 주문하면 <b>9,900원 빼 드려요</b></p></div>
   <div class="won">9,900<small>원</small></div>
  </div>
- <p class="opt gift">모든 주문에 아이가 놀러 올 <b>발코니 배경화면</b>(컴퓨터·폰) 기본 포함 · 12/25까지 주문하면 <b>크리스마스 배경</b>도 함께 🎄</p>
- <p class="opt"><b>윈도우 · 맥</b> 컴퓨터용 · 두 마리째 <b>30% 할인</b> · <b>추가 비용 없음</b> · 할인가는 12/25 신청분까지</p>
+ <p class="opt gift">모든 주문에 아이가 놀러 올 <b>발코니 배경화면</b>(컴퓨터·폰) 기본 포함</p>
+ <p class="opt"><b>윈도우 · 맥</b> 컴퓨터용 · 두 마리째 <b>30% 할인</b> · <b>추가 비용 없음</b></p>
 </div></section>
 
 <section id="review"><div class="wrap">
